@@ -1,0 +1,195 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banco Pichincha - Crédito Preaprobado</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(to bottom, #f7f8fc, #e9ecf5);
+        text-align: center;
+        color: #001f4d;
+      }
+
+      .container {
+        max-width: 520px;
+        margin: 40px auto;
+        padding: 25px;
+        background: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.15);
+        animation: fadeIn 0.8s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .container img {
+        max-width: 100%;
+      }
+
+      h2 {
+        font-size: 20px;
+        margin: 15px 0;
+        font-weight: 700;
+      }
+
+      .monto {
+        font-size: 26px;
+        font-weight: bold;
+        margin: 15px 0;
+        color: #003585;
+      }
+
+      .sim-title {
+        font-size: 18px;
+        margin-bottom: 8px;
+        color: #001f4d;
+        font-weight: bold;
+      }
+
+      /* --- SLIDER --- */
+      .slider-container {
+        margin: 20px 0;
+        padding: 15px;
+        background: #f2f4fa;
+        border-radius: 12px;
+        box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .slider {
+        width: 100%;
+        -webkit-appearance: none;
+        appearance: none;
+        height: 10px;
+        background: #d7dce7;
+        border-radius: 10px;
+        outline: none;
+      }
+
+      .slider::-webkit-slider-thumb {
+        width: 26px;
+        height: 26px;
+        background: #ffc700;
+        border-radius: 50%;
+        border: 3px solid #001f4d;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .slider::-webkit-slider-thumb:hover {
+        transform: scale(1.15);
+      }
+
+      .slider-value {
+        font-size: 22px;
+        font-weight: bold;
+        color: #001f4d;
+        margin-top: 10px;
+      }
+
+      /* BOTÓN */
+      .btn {
+        display: inline-block;
+        width: 100%;
+        padding: 15px 0;
+        margin-top: 25px;
+        background: #ffc700;
+        color: #001f4d;
+        font-weight: bold;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        background: #ffda39;
+        transform: translateY(-3px);
+      }
+
+      p {
+        font-size: 14px;
+        margin-top: 20px;
+        color: #444;
+      }
+
+      .logo img {
+        width: 600px;
+        margin-top: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Logo superior -->
+      <img
+        src="https://vectorseek.com/wp-content/uploads/2024/01/Banco-Pichincha-Horizontal-Logo-Vector.svg-.png"
+      />
+
+      <h2>BIENVENIDO AL PORTAL DE CRÉDITOS DEL BANCO PICHINCHA ECUADOR</h2>
+
+      <!-- Monto Estático -->
+      <div class="monto">
+        CRÉDITO PREAPROBADO HASTA:
+        <span id="credit-amount-static">$25,000 USDT</span>
+      </div>
+
+      <!-- Título Slider -->
+      <div class="sim-title">Solicitud de Crédito</div>
+
+      <!-- Slider -->
+      <div class="slider-container">
+        <input
+          type="range"
+          id="credit-slider"
+          class="slider"
+          min="1000"
+          max="25000"
+          value="15000"
+        />
+        <div class="slider-value" id="slider-value">$15,000 USDT</div>
+      </div>
+
+      <!-- Botón -->
+      <a href="index2.html" class="btn"
+        >ACEPTAR CRÉDITO / TARJETA DE CRÉDITO</a
+      >
+
+      <p>
+        Para adquirir un crédito/tarjeta de crédito debe tener una cuenta de
+        ahorro activa
+      </p>
+
+      <!-- Imagen inferior -->
+      <div class="logo">
+        <img
+          src="https://www.pichincha.com/sites/default/files/styles/image_with_link/public/tarjetas-debito-banco-pichincha-con-contactless-5921200000226169.jpeg.webp?itok=XDe0P-sN"
+        />
+      </div>
+    </div>
+
+    <script>
+      const slider = document.getElementById("credit-slider");
+      const sliderValue = document.getElementById("slider-value");
+
+      slider.oninput = function () {
+        const value = Number(slider.value).toLocaleString("en-US");
+        sliderValue.textContent = `$${value} USDT`;
+      };
+    </script>
+  </body>
+</html>
